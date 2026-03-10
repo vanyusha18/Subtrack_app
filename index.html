@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SubTrack - Smart Subscription Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <span class="logo-icon">💳</span>
+            <h2>SubTrack</h2>
+        </div>
+        <div class="nav-links">
+            <a href="#" id="nav-dashboard" class="hidden">Dashboard</a>
+        </div>
+    </nav>
+
+    <header id="landing-page" class="landing-container">
+        <div class="hero-content">
+            <h1>Track subscriptions.<br><span class="highlight">Control your spending.</span></h1>
+            <p>SubTrack helps you monitor all your subscriptions in one place, track renewal dates, and avoid
+                unnecessary spending.</p>
+            <button id="open-dashboard-btn" class="btn btn-primary btn-large">Open Dashboard</button>
+        </div>
+    </header>
+
+    <main id="dashboard-page" class="dashboard-container hidden">
+        <header class="dashboard-header">
+            <h2>Welcome back</h2>
+            <p>Here's your subscription overview.</p>
+        </header>
+
+        <section class="overview-cards">
+            <div class="stat-card">
+                <div class="stat-icon emerald">💸</div>
+                <div class="stat-details">
+                    <p class="stat-label">Monthly Cost</p>
+                    <h3 id="stat-monthly-cost">₹0</h3>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon purple">📦</div>
+                <div class="stat-details">
+                    <p class="stat-label">Active Subs</p>
+                    <h3 id="stat-active-subs">0</h3>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon orange">🔔</div>
+                <div class="stat-details">
+                    <p class="stat-label">Upcoming Alerts</p>
+                    <h3 id="stat-alerts">0</h3>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon blue">💰</div>
+                <div class="stat-details">
+                    <p class="stat-label">Total Spent</p>
+                    <h3 id="stat-total-spent">₹0</h3>
+                </div>
+            </div>
+        </section>
+
+        <section id="reminders-section" class="reminders-section"></section>
+
+        <div class="main-content-grid">
+            <div class="subs-column">
+                <div class="section-header">
+                    <h3>Your Subscriptions</h3>
+                    <div class="filters">
+                        <button class="filter-btn active" data-category="All">All</button>
+                        <button class="filter-btn" data-category="Streaming">Streaming</button>
+                        <button class="filter-btn" data-category="Gaming">Gaming</button>
+                        <button class="filter-btn" data-category="Learning">Learning</button>
+                        <button class="filter-btn" data-category="Utilities">Utilities</button>
+                    </div>
+                </div>
+                <div id="subs-grid" class="subs-grid"></div>
+            </div>
+
+            <div class="analytics-column">
+                <div class="card add-sub-card">
+                    <h3>Add Subscription</h3>
+                    <form id="add-sub-form">
+                        <div class="form-group">
+                            <label for="sub-name">Service Name</label>
+                            <input type="text" id="sub-name" placeholder="e.g. Netflix" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="sub-category">Category</label>
+                                <select id="sub-category" required>
+                                    <option value="Streaming">Streaming</option>
+                                    <option value="Gaming">Gaming</option>
+                                    <option value="Learning">Learning</option>
+                                    <option value="Utilities">Utilities</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="sub-cost">Cost (₹)</label>
+                                <input type="number" id="sub-cost" placeholder="199" required min="1">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="sub-cycle">Billing Cycle</label>
+                                <select id="sub-cycle" required>
+                                    <option value="Monthly">Monthly</option>
+                                    <option value="Yearly">Yearly</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="sub-date">Renewal Date</label>
+                                <input type="date" id="sub-date" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Add Subscription</button>
+                    </form>
+                </div>
+
+                <div class="card chart-card">
+                    <h3>Spending Trend (Last 6 Months)</h3>
+                    <div class="chart-container" id="spending-chart"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="history-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">Payment History</h3>
+                <button id="close-modal" class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <ul id="history-list" class="history-list"></ul>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
